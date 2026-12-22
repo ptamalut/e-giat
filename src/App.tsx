@@ -1,6 +1,6 @@
-import { Compass } from 'lucide-react'
+import { ArrowLeft, Compass, Home } from 'lucide-react'
 import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './auth/AuthContext'
 import { Loading } from './components/ui'
 import { recordVisit } from './lib/siteApi'
@@ -41,11 +41,16 @@ function RequireAuth() {
 }
 
 function NotFound() {
+  const nav = useNavigate()
   return (
     <div className="auth-wrap"><div className="card auth-card center">
       <div className="empty" style={{ padding: '8px 0' }}><div className="big"><Compass size={26} /></div></div>
       <h2>Halaman tidak ditemukan</h2>
       <p className="muted">Periksa kembali link yang Anda buka.</p>
+      <div className="row" style={{ justifyContent: 'center' }}>
+        <button type="button" className="btn" onClick={() => nav(-1)}><ArrowLeft size={15} /> Kembali</button>
+        <Link className="btn primary" to="/"><Home size={15} /> Ke beranda</Link>
+      </div>
     </div></div>
   )
 }

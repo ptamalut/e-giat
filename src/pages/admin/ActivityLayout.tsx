@@ -1,6 +1,6 @@
-import { ArrowLeft, Calendar, MapPin, PowerOff } from 'lucide-react'
+import { ArrowLeft, Calendar, Copy, ExternalLink, MapPin, PowerOff } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useOutletContext, useParams } from 'react-router-dom'
-import { Empty, ErrorBox, Loading, PageHeader, useAsync } from '../../components/ui'
+import { Empty, ErrorBox, Loading, PageHeader, useAsync, useToast } from '../../components/ui'
 import { enabledMenus, menuOfPath, menuOn } from '../../lib/menus'
 import { fmtDateRange } from '../../lib/format'
 import { errMsg, supabase } from '../../lib/supabase'
@@ -22,8 +22,9 @@ export default function ActivityLayout() {
   }, [id])
 
   const { pathname } = useLocation()
+  const toast = useToast()
   const menus = data ? enabledMenus(data) : []
-  useSidebarActivity(data ? { id: data.id, name: data.name, statusLabel: PHASE_LABEL[activityPhase(data)], menus } : null)
+  useSidebarActivity(data ? { id: data.id, name: data.name, statusLabel: PHASE_LABEL[activityPhase(data)], menus, publicAccess: data.public_access } : null)
 
   if (loading && !data) return <Loading />
   if (error || !data) return <ErrorBox error={error ?? 'Kegiatan tidak ditemukan.'} onRetry={() => void reload()} />
@@ -33,6 +34,10 @@ export default function ActivityLayout() {
   return (
     <>
       <PageHeader
+        actions={data.public_access ? <>
+          <a className="btn sm" href={`/k/${data.id}`} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Halaman publik</a>
+          <button type="button" className="btn sm ghost" onClick={() => { void navigator.clipboard.writeText(`${location.origin}/k/${data.id}`).then(() => toast('Link halaman publik disalin.', 'success'), () => toast(`${location.origin}/k/${data.id}`, 'info')) }}><Copy size={15} /> Salin link</button>
+        </> : <span className="badge" title="Aktifkan di Ringkasan → Akses publik">Tidak tampil di halaman depan</span>}
         back={<Link to="/admin" className="crumb no-print"><ArrowLeft size={15} /> Semua kegiatan</Link>}
         title={data.name}
         subtitle={
