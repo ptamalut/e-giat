@@ -1030,3 +1030,7 @@ button.landing-navlink { background: none; border: 0; font: inherit; font-weight
 .rec-audio { display: block; width: 100%; margin-top: 10px; height: 40px; }
 .callout.warn { border-left-color: var(--warn, #d97706); }
 .slider-item > .landing-card { height: 100%; }
+
+/* tautan kembali di atas latar gelap (hero halaman pribadi) */
+.crumb.on-dark { color: rgb(255 255 255 / 82%); margin-bottom: 8px; }
+.crumb.on-dark:hover { color: #fff; }

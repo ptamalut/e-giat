@@ -205,6 +205,7 @@ export default function Overview() {
         <Check label="Tampilkan di halaman depan (masuk dengan NIP)"
           hint={`Saat status Aktif (Mendatang atau Berjalan), kegiatan ini muncul di halaman depan aplikasi dan peserta bisa membuka halaman pribadinya dengan memasukkan NIP. Matikan bila peserta hanya boleh masuk lewat link/QR. Alamat langsung: ${location.origin}/k/${a.id}`}
           checked={form.public_access} onChange={(v) => setForm({ ...form, public_access: v })} />
+        {a.public_access && <p className="small" style={{ margin: '-4px 0 10px 28px' }}><a href={`/k/${a.id}`} target="_blank" rel="noreferrer">Buka halaman publik kegiatan ini</a></p>}
         <Check label="Tampilkan foto dokumentasi di galeri publik"
           hint={`Semua foto di menu Dokumentasi kegiatan ini bisa dilihat siapa saja di halaman Galeri (${location.origin}/galeri/${a.id}), tanpa login. Aktifkan hanya bila fotonya layak dipublikasikan.`}
           checked={form.gallery_public} onChange={(v) => setForm({ ...form, gallery_public: v })} />

@@ -29,6 +29,9 @@ di halaman depan (lihat di bawah).
   (`/p/<token>`). Panitia masuk lewat tombol *Masuk panitia*.
 - Di *Ringkasan → Pengaturan kegiatan* ada opsi **Tampilkan di halaman depan (masuk dengan NIP)** per kegiatan (bawaan aktif). Matikan bila peserta
   hanya boleh masuk lewat link/QR.
+- **Link ke halaman publik dari panel admin**: sidebar punya *Halaman depan* dan, saat kegiatan dibuka, *Halaman publik kegiatan* (`/k/<id>`, hanya bila
+  opsi di atas aktif). Header kegiatan punya tombol **Halaman publik** dan **Salin link**; di layar kecil semuanya ada di menu ⋯ pada bilah atas.
+- **Tombol kembali**: halaman pribadi peserta punya tautan *Beranda*, halaman 404 dan link rusak punya *Kembali* / *Ke beranda*.
 - **Perhatikan:** NIP bukan rahasia seperti token. Siapa pun yang mengetahui NIP seseorang dapat membuka halamannya (termasuk mengerjakan kuis
   atas namanya). Untuk membatasi penebakan, server menolak pencarian setelah **5 kegagalan** untuk NIP yang sama atau **40 kegagalan** pada satu kegiatan
   dalam 10 menit, dan hanya kegiatan berjalan yang dibuka untuk umum. Untuk kegiatan yang menuntut keamanan lebih tinggi (mis. kuis yang menentukan nilai),

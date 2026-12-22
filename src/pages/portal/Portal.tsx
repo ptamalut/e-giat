@@ -1,4 +1,4 @@
-import { Award, Calendar, CalendarCheck, ClipboardList, Download, ExternalLink, Hourglass, LinkIcon, Lock, MapPin, Play, RotateCcw, Trophy, UserCheck } from 'lucide-react'
+import { ArrowLeft, Award, Calendar, CalendarCheck, ClipboardList, Download, ExternalLink, Hourglass, LinkIcon, Lock, MapPin, Play, RotateCcw, Trophy, UserCheck } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BrandMark, useBrand } from '../../components/brand'
@@ -91,7 +91,10 @@ export default function Portal() {
         <h2>Link tidak dapat dibuka</h2>
         <p className="muted">{error}</p>
         <p className="muted small">Hubungi panitia untuk mendapatkan link yang benar.</p>
-        <button className="btn" onClick={() => void load()}>Coba lagi</button>
+        <div className="row" style={{ justifyContent: 'center' }}>
+          <button className="btn" onClick={() => void load()}>Coba lagi</button>
+          <Link className="btn ghost" to="/"><ArrowLeft size={15} /> Ke beranda</Link>
+        </div>
       </div></div>
     )
   }
@@ -118,6 +121,7 @@ export default function Portal() {
         <div className="portal-hero">
           <div className="container narrow">
             <div className="top"><BrandMark size={16} />{brand.app_name}<span className="spacer" /><ThemeToggle onDark /></div>
+            <Link to="/" className="crumb on-dark"><ArrowLeft size={15} /> Beranda</Link>
             <h1>{a.name}</h1>
             <div className="meta">
               <span><Calendar size={15} /> {fmtDateRange(a.start_date, a.end_date)}</span>
